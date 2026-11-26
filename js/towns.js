@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { PROVINCES, PROV, AIRPORTS, PORTS, PLACES, TOLLS, toXZ } from './rd-data.js';
-import { heightAt, H0, Hfull, nearRoad, LINES, linePos, CH, fbm, rand2, typeAt, sdAt, GFX } from './terrain.js';
+import { heightAt, H0, Hfull, nearRoad, LINES, linePos, CH, fbm, rand2, typeAt, sdAt, GFX, liteCanvas } from './terrain.js';
 import { solidBox, solidCircle, solidLocal } from './collide.js';
 
 /* =========================================================
@@ -30,7 +30,7 @@ const MT = {
 export const NIGHT_MATS = [MT.lamp];
 const add = (g, geo, m, x = 0, y = 0, z = 0, ry = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.y = ry; o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
 const box = (w, h, d) => { const g = new THREE.BoxGeometry(w, h, d); g.translate(0, h / 2, 0); return g; };
-function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h, c); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h, c); const t = new THREE.CanvasTexture(liteCanvas(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = GFX.lite ? 1 : 8; return t; }
 
 
 // polvo y manchas de lluvia que bajan de las ventanas, suciedad abajo y grano del repello

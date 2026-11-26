@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createHuman, bakeStatic } from './human.js';
 import { makeVehicle, animateVehicle } from './vehicles.js';
-import { heightAt } from './terrain.js';
+import { heightAt, GFX, liteCanvas } from './terrain.js';
 
 /* =========================================================
    VIDA EN LOS PUEBLOS
@@ -22,7 +22,7 @@ function randomPerson(i) {
   h.arms[0].shoulder.rotation.set(-.1 - (i % 3) * .2, 0, -.08); h.arms[1].shoulder.rotation.set(i % 2 ? -.6 : .05, 0, .08); h.arms[1].elbow.rotation.x = i % 2 ? -1.2 : -.2;
   return bakeStatic(h.root);
 }
-function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(liteCanvas(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = GFX.lite ? 1 : 8; return t; }
 
 /* ---------- La camioneta del platanero ---------- */
 let bananaGeo = null;

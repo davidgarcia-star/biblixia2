@@ -289,6 +289,16 @@ export function buildFarMesh() {
 
 // Modo liviano (celulares con menos capacidad): menos terreno detallado alrededor
 export const GFX = { lite: false };
+// Modo liviano: los letreros y texturas grandes se achican (cuarta parte de memoria gráfica).
+// En viajes largos se iban acumulando cientos de letreros de 1 MB y el celular modesto se quedaba sin memoria y se congelaba.
+export function liteCanvas(c) {
+  if (!GFX.lite) return c;
+  let w = c.width, h = c.height;
+  while (w * h > 32768 && w > 32 && h > 32) { w >>= 1; h >>= 1; }
+  if (w === c.width) return c;
+  const s = document.createElement('canvas'); s.width = w; s.height = h;
+  const g = s.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, w, h); return s;
+}
 
 export class Chunks {
   constructor(scene, decorate) { this.scene = scene; this.map = new Map(); this.queue = []; this.decoQ = []; this.decorate = decorate; this.cx = 1e9; this.cz = 1e9; }
