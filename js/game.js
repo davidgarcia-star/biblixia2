@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Sky } from 'three/addons/objects/Sky.js';
+import { recortePequenos } from './recorte.js';
 import { VERSES, VERSES_OLD } from './verses.js';
 import { HISTORIAS, POR_TRANSPORTE } from './historias.js';
 import { createHuman, animateHuman, freeHuman } from './human.js';
@@ -91,6 +92,8 @@ renderer.debug.checkShaderErrors = /^(localhost|127\.)/.test(location.hostname);
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); persist(); $('glLost').classList.remove('hidden'); setTimeout(() => location.reload(), 1500); });
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, .7, LITE ? 7000 : 70000);
+// lo lejano que mide menos de ~2 px (liviano) o ~1 px (normal) no se dibuja: menos trabajo, mismo aspecto
+recortePequenos(renderer, camera, LITE ? 1.8 : 0.9);
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
 
 // Cielo, sol, luna, estrellas
