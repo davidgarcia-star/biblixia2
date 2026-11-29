@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import './rapido.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { recortePequenos } from './recorte.js';
 import { VERSES, VERSES_OLD } from './verses.js';
@@ -79,7 +80,9 @@ const LR = LITE ? .6 : 1; // en modo liviano lo lejano se oculta antes
   });
 })();
 GFX.lite = LITE;
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: !LITE && (!isTouch || devicePixelRatio < 2), powerPreference: LITE ? 'default' : 'high-performance', precision: LITE ? 'mediump' : 'highp' });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !LITE && (!isTouch || devicePixelRatio < 2), powerPreference: LITE ? 'default' : 'high-performance', precision: 'highp' });
+// Antes en modo liviano se pedía 'mediump': en GPU modestas (PowerVR del Redmi 9C) la luz salía mal y el suelo
+// podía verse negro (ya se corrigió así en BIBLIXIA 1). three.js baja a mediump solo si el equipo no tiene highp.
 // calidad automática: si el juego va lento, baja la resolución y luego quita las sombras
 const QBASE = LITE ? Math.min(devicePixelRatio, .8) : Math.min(devicePixelRatio, isTouch ? 1 : 1.5);
 const Q = { lvl: 0, frames: 0, t: 0, warm: 3 };
