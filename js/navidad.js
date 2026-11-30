@@ -207,8 +207,68 @@
 
   function cartel() {
     var d = document.createElement('div'); d.className = 'nv-cartel'; d.setAttribute('role', 'note');
-    var verso = '<p>«He aquí, la virgen concebirá y dará a luz un hijo, y le pondrán por nombre Emmanuel, que traducido significa: Dios con nosotros.»</p><small>Mateo 1:23 (LBLA)</small>';
-    d.innerHTML = (anoNuevo ? '<b>🎄 ¡Feliz Navidad y próspero ' + anio + '! 🎆</b>' : '<b>🎄 ¡Feliz Navidad! 🎁</b>') + verso;
+    // un versículo navideño distinto cada 12 horas (LBLA)
+    var VERSOS = [
+      ['He aquí, la virgen concebirá y dará a luz un hijo, y le pondrán por nombre Emmanuel, que traducido significa: Dios con nosotros.', 'Mateo 1:23'],
+      ['Porque os ha nacido hoy, en la ciudad de David, un Salvador, que es Cristo el Señor.', 'Lucas 2:11'],
+      ['Gloria a Dios en las alturas, y en la tierra paz entre los hombres en quienes Él se complace.', 'Lucas 2:14'],
+      ['Y el Verbo se hizo carne, y habitó entre nosotros, y vimos su gloria, gloria como del unigénito del Padre, lleno de gracia y de verdad.', 'Juan 1:14'],
+      ['Porque ninguna cosa será imposible para Dios.', 'Lucas 1:37'],
+      ['Y dio a luz a su hijo primogénito; le envolvió en pañales y le acostó en un pesebre, porque no había lugar para ellos en el mesón.', 'Lucas 2:7'],
+      ['Y cuando vieron la estrella, se regocijaron sobremanera con gran alegría.', 'Mateo 2:10'],
+      ['No temáis, porque he aquí, os traigo buenas nuevas de gran gozo que serán para todo el pueblo.', 'Lucas 2:10'],
+      ['¿Dónde está el Rey de los judíos que ha nacido? Porque vimos su estrella en el oriente y hemos venido a adorarle.', 'Mateo 2:2'],
+      ['Y los pastores se volvieron, glorificando y alabando a Dios por todo lo que habían oído y visto, tal como se les había dicho.', 'Lucas 2:20'],
+      ['Y esto os servirá de señal: hallaréis a un niño envuelto en pañales y acostado en un pesebre.', 'Lucas 2:12'],
+      ['Y entrando en la casa, vieron al niño con su madre María, y postrándose le adoraron; y abriendo sus tesoros le presentaron obsequios de oro, incienso y mirra.', 'Mateo 2:11'],
+      ['Porque un niño nos ha nacido, un hijo nos ha sido dado, y la soberanía reposará sobre sus hombros; y se llamará su nombre Admirable Consejero, Dios Poderoso, Padre Eterno, Príncipe de Paz.', 'Isaías 9:6'],
+      ['Pero María atesoraba todas estas cosas, reflexionando sobre ellas en su corazón.', 'Lucas 2:19'],
+      ['Pero tú, Belén Efrata, aunque eres pequeña entre las familias de Judá, de ti me saldrá el que ha de ser gobernante en Israel. Y sus orígenes son desde tiempos antiguos, desde los días de la eternidad.', 'Miqueas 5:2'],
+      ['Pero cuando vino la plenitud del tiempo, Dios envió a su Hijo, nacido de mujer, nacido bajo la ley.', 'Gálatas 4:4'],
+      ['Y dará a luz un hijo, y le pondrás por nombre Jesús, porque Él salvará a su pueblo de sus pecados.', 'Mateo 1:21'],
+      ['Porque de tal manera amó Dios al mundo, que dio a su Hijo unigénito, para que todo aquel que cree en Él, no se pierda, mas tenga vida eterna.', 'Juan 3:16'],
+      ['Y el ángel le dijo: No temas, María, porque has hallado gracia delante de Dios. Y he aquí, concebirás en tu seno y darás a luz un hijo, y le pondrás por nombre Jesús.', 'Lucas 1:30-31'],
+      ['Y María dijo: Mi alma engrandece al Señor, y mi espíritu se regocija en Dios mi Salvador.', 'Lucas 1:46-47'],
+      ['Por tanto, el Señor mismo os dará una señal: He aquí, una virgen concebirá y dará a luz un hijo, y le pondrá por nombre Emmanuel.', 'Isaías 7:14'],
+      ['Porque han visto mis ojos tu salvación, la cual has preparado en presencia de todos los pueblos; luz de revelación a los gentiles, y gloria de tu pueblo Israel.', 'Lucas 2:30-32'],
+      ['Existía la luz verdadera que, al venir al mundo, alumbra a todo hombre.', 'Juan 1:9'],
+      ['Y la luz brilla en las tinieblas, y las tinieblas no la comprendieron.', 'Juan 1:5'],
+      ['Y fueron a toda prisa, y hallaron a María y a José, y al niño acostado en el pesebre.', 'Lucas 2:16'],
+      ['El pueblo que andaba en tinieblas ha visto gran luz; a los que habitaban en tierra de sombra de muerte, la luz ha resplandecido sobre ellos.', 'Isaías 9:2'],
+      ['En la misma región había pastores que estaban en el campo, cuidando sus rebaños durante las vigilias de la noche.', 'Lucas 2:8'],
+      ['Y un ángel del Señor se les presentó, y la gloria del Señor los rodeó de resplandor, y tuvieron gran temor.', 'Lucas 2:9'],
+      ['Y de repente apareció con el ángel una multitud de los ejércitos celestiales, alabando a Dios y diciendo: Gloria a Dios en las alturas, y en la tierra paz entre los hombres en quienes Él se complace.', 'Lucas 2:13-14'],
+      ['Y aconteció que cuando los ángeles se fueron de ellos al cielo, los pastores se decían unos a otros: Vayamos, pues, hasta Belén y veamos esto que ha sucedido, que el Señor nos ha dado a saber.', 'Lucas 2:15'],
+      ['Y cuando lo vieron, dieron a saber lo que se les había dicho acerca de este niño.', 'Lucas 2:17'],
+      ['Y todos los que lo oyeron se maravillaron de las cosas que les fueron dichas por los pastores.', 'Lucas 2:18'],
+      ['Respondiendo el ángel, le dijo: El Espíritu Santo vendrá sobre ti, y el poder del Altísimo te cubrirá con su sombra; por eso lo santo que nacerá será llamado Hijo de Dios.', 'Lucas 1:35'],
+      ['Entonces María dijo: He aquí la sierva del Señor; hágase en mí conforme a tu palabra. Y el ángel se fue de su presencia.', 'Lucas 1:38'],
+      ['Y sucedió que mientras estaban ellos allí, se cumplieron los días de su alumbramiento.', 'Lucas 2:6'],
+      ['Y también José subió de Galilea, de la ciudad de Nazaret, a Judea, a la ciudad de David que se llama Belén, por ser él de la casa y de la familia de David.', 'Lucas 2:4'],
+      ['En Él estaba la vida, y la vida era la luz de los hombres.', 'Juan 1:4'],
+      ['Este será grande y será llamado Hijo del Altísimo; y el Señor Dios le dará el trono de su padre David; y reinará sobre la casa de Jacob para siempre, y su reino no tendrá fin.', 'Lucas 1:32-33'],
+      ['Pero a todos los que le recibieron, les dio el derecho de llegar a ser hijos de Dios, es decir, a los que creen en su nombre.', 'Juan 1:12'],
+      ['Y el niño crecía y se fortalecía, llenándose de sabiduría; y la gracia de Dios era sobre Él.', 'Lucas 2:40'],
+      ['Y Jesús crecía en sabiduría, en estatura y en gracia para con Dios y los hombres.', 'Lucas 2:52'],
+      ['Por la entrañable misericordia de nuestro Dios, con que la Aurora nos visitará desde lo alto, para dar luz a los que habitan en tinieblas y en sombra de muerte, para guiar nuestros pies en el camino de paz.', 'Lucas 1:78-79'],
+      ['Habiendo oído al rey, se fueron; y he aquí, la estrella que habían visto en el oriente iba delante de ellos, hasta que llegó y se detuvo sobre el lugar donde estaba el niño.', 'Mateo 2:9'],
+      ['Jesús les habló otra vez, diciendo: Yo soy la luz del mundo; el que me sigue no andará en tinieblas, sino que tendrá la luz de la vida.', 'Juan 8:12'],
+      ['Levántate, resplandece, porque ha llegado tu luz y la gloria del SEÑOR ha amanecido sobre ti.', 'Isaías 60:1'],
+      ['¡Gracias a Dios por su don inefable!', '2 Corintios 9:15'],
+      ['Pues de su plenitud todos hemos recibido, y gracia sobre gracia.', 'Juan 1:16']
+    ];
+    // Cambia cada 12 horas: un versículo de 12:00 AM a 11:59 AM y otro de 12:00 PM a 11:59 PM
+    var titulo = anoNuevo ? '<b>🎄 ¡Feliz Navidad y próspero ' + anio + '! 🎆</b>' : '<b>🎄 ¡Feliz Navidad! 🎁</b>';
+    function poner() {
+      var ahora = new Date(), dia = Math.floor((ahora - new Date(ahora.getFullYear(), 0, 0)) / 864e5);
+      var turno = dia * 2 + (ahora.getHours() >= 12 ? 1 : 0);
+      var v = VERSOS[turno % VERSOS.length];
+      d.innerHTML = titulo + '<p>«' + v[0] + '»</p><small>' + v[1] + ' (LBLA)</small>';
+      // si la página sigue abierta, cambia sola al llegar las 12:00 (mediodía o medianoche)
+      var prox = new Date(ahora); prox.setHours(ahora.getHours() >= 12 ? 24 : 12, 0, 1, 0);
+      setTimeout(poner, Math.max(1000, prox - ahora));
+    }
+    poner();
     return d;
   }
 
