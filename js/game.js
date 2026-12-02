@@ -31,6 +31,14 @@ try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s) save = Object
 // versículos cortos (lista nueva): se pasan los ya leídos de la lista anterior
 if (save.versesV !== 2) { save.verses = [...new Set((save.verses || []).map(i => VERSES_OLD[i]).filter(i => i >= 0))]; save.versesV = 2; }
 const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} };
+// La cuenta en la nube puede traer avance de otro equipo mientras el juego está abierto:
+// se copia a la memoria del juego para que el próximo guardado no lo pise con datos viejos.
+addEventListener('cuenta-avance', () => {
+  let s = null; try { s = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) {}
+  if (!s) return;
+  for (const k of ['done', 'gifts', 'verses', 'versesV', 'deliveries', 'stars', 'best', 'reinicio', 'prog']) if (s[k] !== undefined) save[k] = s[k];
+  try { checkB3(); if (!$('levels').classList.contains('hidden')) openLevels(); } catch (e) {}
+});
 const fmtKm = u => (u / KM).toFixed(u / KM < 10 ? 1 : 0) + ' km';
 const fmtT = s => { s = Math.max(0, Math.ceil(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(ss).padStart(2, '0'); };
 const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
@@ -525,7 +533,7 @@ function arrive() {
   const def = M.def, ontime = !M.late, frac = M.time / M.total;
   const st = ontime ? (frac > .4 ? 3 : frac > .15 ? 2 : 1) : 0;
   save.deliveries++; save.stars += st;
-  save.done[def.id] = Math.max(save.done[def.id] || 0, st); M.b3New = checkB3();
+  save.done[def.id] = Math.max(save.done[def.id] || 0, st); save.prog = Date.now(); M.b3New = checkB3(); // prog: hora del último viaje (la cuenta en la nube no lo borra si fue después de un reinicio)
   if (ontime && !save.gifts.includes(def.id)) save.gifts.push(def.id);
   save.mission = null; persist(); sound.cash(); sound.win();
   const msg = def.msg;
