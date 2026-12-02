@@ -48,7 +48,7 @@ window.NAVIDAD_CFG = {
   jugando: function () { return document.body.classList.contains('ingame'); }
 };
 </script>
-<script src="js/navidad.js?v=9"></script>
+<script src="js/navidad.js?v=10"></script>
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.js","three/addons/":"./js/vendor/addons/"}}</script>
 </head>
 <body>
@@ -287,7 +287,7 @@ window.NAVIDAD_CFG = {
 <script src="js/pais.js?v=1"></script>
 <script src="js/cuenta.js?v=9" data-pantallas="#splash,#b2Lock"></script>
 <script src="js/sugerencias.js?v=1" data-origen="BIBLIXIA 2" data-pantallas="#splash,#b2Lock"></script>
-<script src="js/ajuste.js?v=1" data-ajuste="#splash => .sp-wrap => .sp-links ; .screen:not(.hidden):not(#splash):not(.scroll)"></script>
+<script src="js/ajuste.js?v=3" data-ajuste="#splash => .sp-wrap => .sp-links ; .screen:not(.hidden):not(#splash):not(.scroll)"></script>
 <script>
 (function () {
   var NIVELES = ['Básico', 'Intermedio', 'Avanzado', 'Experto', 'Máster'], estrellas = [];
@@ -297,7 +297,7 @@ window.NAVIDAD_CFG = {
   var abierto = hechos >= NIVELES.length;
   try { if (new URLSearchParams(location.search).get('probar') === 'luisdavid') abierto = true; } catch (e) {}
   if (abierto) {
-    var m = document.createElement('script'); m.type = 'module'; m.src = 'js/biblixia2.min.js?v=20261129r';
+    var m = document.createElement('script'); m.type = 'module'; m.src = 'js/biblixia2.min.js?v=20261201a';
     document.body.appendChild(m);
     return;
   }
