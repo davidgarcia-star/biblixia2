@@ -318,3 +318,12 @@ body.driving #prompt { bottom: 128px; }
 #hud .run-btn.active { background: #ffd34d; color: #1a1400; }
 #hud .run-btn.active b { color: #1a1400; }
 #hud .run-btn.active small { background: rgba(0,0,0,.15); }
+
+/* Celular vertical: botones en 2 filas de 3 a la derecha y tarjeta de misión más angosta, sin encimarse */
+@media (pointer: coarse) and (max-width: 600px) {
+  .ibs { max-width: 118px; }
+  .mcard-hud { width: min(300px, calc(100vw - 150px)); }
+  #hud #mTime { font-size: 18px; white-space: nowrap; }
+  #hud .mcard-hud.idle #mTime { font-size: 14px; }
+  .mh-top { flex-wrap: wrap; row-gap: 0; column-gap: 6px; }
+}
