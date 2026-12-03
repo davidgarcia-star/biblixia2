@@ -247,7 +247,7 @@ body.driving #prompt { bottom: 128px; }
 .b2-lock h2 { margin: 6px 0 8px; color: var(--oro); font-size: 26px; }
 .b2-lock p { margin: 6px 0; line-height: 1.45; }
 .b2-logo { margin: 0 auto 8px; width: 84px; height: 84px; }
-.b2-logo img { width: 84px; height: 84px; border-radius: 50%; background: #fff; }
+.b2-logo img { width: 68px; height: 68px; }
 .b2-niveles { list-style: none; padding: 0; margin: 12px auto; max-width: 300px; text-align: left; }
 .b2-niveles li { padding: 7px 12px; margin: 5px 0; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid var(--borde); font-weight: 700; opacity: .75; }
 .b2-niveles li.ok { opacity: 1; border-color: rgba(80,220,120,.6); background: rgba(80,220,120,.12); }
